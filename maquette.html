@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Mode de vente et prix · Downly</title>
+<style>
+  :root {
+    --ink: #0F172A;
+    --ink-2: #1E293B;
+    --muted: #475569;
+    --line: #CBD5E1;
+    --line-soft: #E2E8F0;
+    --paper: #FFFFFF;
+    --surface: #F8FAFC;
+    --surface-2: #F1F5F9;
+    --drop: #E8175D;
+    --drop-ink: #C8104E;     /* 5.83:1 contrast with #FFFFFF (WCAG AA) */
+    --drop-ink-dark: #A60D41;
+    --drop-soft: #FDF0F5;
+    --drop-border: #F2B3C8;
+    --good: #046C4E;         /* 6.18:1 contrast on #E6F6F0 */
+    --good-soft: #E6F6F0;
+    --warn: #8A3C0C;         /* 7.30:1 contrast on #FEF5E4 */
+    --warn-soft: #FEF5E4;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --f-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --f-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  ::selection {
+    background: var(--drop-soft);
+    color: var(--ink);
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--drop-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+    button:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--paper);
+  }
+
+  /* Header */
+  .app-header {
+    padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--paper);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 6px 0 0;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .brand-logo {
+    display: block;
+    width: 99px;
+    height: 21px;
+    object-fit: contain;
+  }
+  .step-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--drop-ink);
+    background: var(--drop-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .progress-seg {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line-soft);
+  }
+  .progress-seg.done { background: var(--ink); }
+  .progress-seg.active { background: var(--drop-ink); }
+
+  /* Main */
+  main {
+    flex: 1;
+    padding: 14px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .example-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+  .example-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .example-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: #E2E8F0;
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex: none;
+  }
+  .example-item {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .zero-fee-inline {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--good);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Mode selector */
+  .mode-group {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 345px) {
+    .modes {
+      grid-template-columns: 1fr;
+    }
+  }
+  .mode-card {
+    text-align: left;
+    border-radius: 14px;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mode-card:hover:not(.selected) {
+      border-color: var(--muted);
+    }
+  }
+  .mode-card.selected-drop {
+    border-color: var(--drop-ink);
+    background: var(--drop-soft);
+  }
+  .mode-card.selected-fixe {
+    border-color: var(--ink);
+    background: var(--surface-2);
+  }
+  .mode-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .mode-badge.drop {
+    background: var(--drop-ink);
+    color: #FFFFFF;
+  }
+  .mode-badge.fixe {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .mode-card.selected-fixe .mode-badge.fixe {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .radio-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1.5px solid #94A3B8;
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: #FFFFFF;
+  }
+  .mode-card.selected-drop .radio-dot {
+    border-color: var(--drop-ink);
+    background: var(--drop-ink);
+  }
+  .mode-card.selected-fixe .radio-dot {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .mode-title {
+    font-family: var(--f-display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .mode-facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .mode-card.selected-drop .mode-facts {
+    color: #4A182B;
+  }
+  .mode-facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .mode-facts .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.6;
+    margin-top: 7px;
+    flex: none;
+  }
+
+  /* Configuration sections */
+  .config-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .section-title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Linked price rows with true 44x44px touch steppers */
+  .bounds-card {
+    border: 1.5px solid var(--line-soft);
+    border-radius: 14px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .bound-row {
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bound-row.floor {
+    background: #FFFBFD;
+  }
+  .bound-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--drop-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .bound-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .bound-lbl-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bound-lbl {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .private-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--drop-ink);
+    background: var(--drop-soft);
+    padding: 1px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .bound-sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .step-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface-2);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .step-btn:hover {
+      border-color: var(--muted);
+    }
+  }
+  .price-val {
+    min-width: 54px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .bound-row.floor .price-val {
+    color: var(--drop-ink);
+  }
+  @media (max-width: 350px) {
+    .bound-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .stepper {
+      justify-content: space-between;
+    }
+  }
+
+  /* Speed segmented selector (>=44px height) */
+  .speed-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .speed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .speed-pill {
+    min-height: 50px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 7px 6px;
+    background: var(--paper);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .speed-pill.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .speed-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .speed-detail {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .speed-pill.active .speed-detail {
+    color: #CBD5E1;
+  }
+
+  /* Dark 14-day curve card (signature Downly style, >=12px everywhere, zero border-on-rounded) */
+  .curve-card {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .curve-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .curve-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #F8FAFC;
+  }
+  .curve-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #FECDD9;
+    background: rgba(232, 23, 93, 0.28);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .curve-plot {
+    position: relative;
+    height: 86px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 22px;
+  }
+  .floor-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1.5px dashed rgba(253, 164, 175, 0.72);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .bar-col {
+    flex: 1;
+    height: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+  }
+  .bar-fill {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    position: relative;
+    z-index: 1;
+  }
+  .bar-fill.sf {
+    background: #F47295;
+  }
+  .bar-val {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    z-index: 3;
+  }
+  .curve-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    color: #CBD5E1;
+    font-variant-numeric: tabular-nums;
+  }
+  .curve-axis b { color: #FFFFFF; font-weight: 700; }
+  .curve-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    padding-top: 8px;
+    font-size: 12px;
+    color: #CBD5E1;
+  }
+  .legend-floor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #FDA4AF;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .legend-dash {
+    width: 14px;
+    height: 0;
+    border-top: 1.5px dashed #FDA4AF;
+    display: inline-block;
+  }
+
+  /* Seller payout summary */
+  .recap {
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    padding: 12px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .recap-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .recap-lbl-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .recap-lbl {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .zero-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--good);
+    background: var(--good-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .recap-amount {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--drop-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .recap-sub {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .recap-sub b {
+    color: var(--ink-2);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Notice */
+  .notice-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+  .notice-box.fixe {
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .notice-box svg { flex: none; margin-top: 2px; }
+
+  .hidden { display: none !important; }
+
+  /* Footer CTA (in-flow so it never eats viewport height on landscape 844x390 or hides focused controls) */
+  .footer-cta {
+    margin-top: auto;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-soft);
+    background: var(--paper);
+  }
+  .cta-btn {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--drop-ink);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta-btn:hover {
+      background: var(--drop-ink-dark);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-row">
+      <button type="button" class="back-btn" aria-label="Revenir à l’étape Photos">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Photos
+      </button>
+      <img class="brand-logo" src="./downly-logo.png" alt="Downly" width="99" height="21" fetchpriority="high">
+      <span class="step-pill">Étape&nbsp;3&nbsp;/&nbsp;5</span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+      <div class="progress-seg active"></div>
+      <div class="progress-seg"></div>
+      <div class="progress-seg"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="title-block">
+      <h1>Mode de vente et prix</h1>
+      <div class="example-bar">
+        <div class="example-left">
+          <span class="example-tag">Exemple</span>
+          <span class="example-item">Veste · Taille&nbsp;M</span>
+        </div>
+        <span class="zero-fee-inline">0&nbsp;% vendeur · 0 négociation</span>
+      </div>
+    </div>
+
+    <!-- Mode selector -->
+    <fieldset class="mode-group">
+      <legend class="sr-only">Choisir le mode de vente</legend>
+      <div class="modes" role="radiogroup" aria-label="Mode de vente">
+        <button type="button" id="btn-mode-drop" class="mode-card selected-drop" role="radio" aria-checked="true">
+          <div class="mode-head">
+            <span class="mode-badge drop">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Drop Auto
+            </span>
+            <span class="radio-dot" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+          </div>
+          <span class="mode-title">Vendre plus vite</span>
+          <ul class="mode-facts">
+            <li><span class="dot" aria-hidden="true"></span><span>Départ → plancher privé</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Cycles 14&nbsp;j · verrouillé</span></li>
+          </ul>
+        </button>
+
+        <button type="button" id="btn-mode-fixe" class="mode-card" role="radio" aria-checked="false">
+          <div class="mode-head">
+            <span class="mode-badge fixe">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M5 14a7 7 0 0 0 14 0"/></svg>
+              Prix Fixe
+            </span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </div>
+          <span class="mode-title">Garder son prix</span>
+          <ul class="mode-facts">
+            <li><span class="dot" aria-hidden="true"></span><span>Prix stable, sans limite</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Modifiable · rappel J+30</span></li>
+          </ul>
+        </button>
+      </div>
+    </fieldset>
+
+    <!-- Drop Auto Panel -->
+    <section id="panel-drop" class="config-section" aria-label="Réglages du Drop Auto">
+      <div class="bounds-card">
+        <div class="bound-row">
+          <div class="bound-info">
+            <div class="bound-lbl-row">
+              <span class="bound-lbl">Prix de départ</span>
+            </div>
+            <span class="bound-sub">Affiché à J1 (min.&nbsp;2&nbsp;€)</span>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="start-minus" aria-label="Diminuer le prix de départ de 5 euros">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <span class="price-val" id="start-val">80&nbsp;€</span>
+            <button type="button" class="step-btn" id="start-plus" aria-label="Augmenter le prix de départ de 5 euros">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bound-divider">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          <span id="drop-pct-label">Descente jusqu’au plancher : −44&nbsp;% max. (exemple)</span>
+        </div>
+
+        <div class="bound-row floor">
+          <div class="bound-info">
+            <div class="bound-lbl-row">
+              <span class="bound-lbl">Prix plancher</span>
+              <span class="private-chip">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M1 1l22 22"/></svg>
+                Privé
+              </span>
+            </div>
+            <span class="bound-sub">Minimum 1&nbsp;€ · non affiché</span>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="floor-minus" aria-label="Diminuer le prix plancher de 5 euros">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <span class="price-val" id="floor-val">45&nbsp;€</span>
+            <button type="button" class="step-btn" id="floor-plus" aria-label="Augmenter le prix plancher de 5 euros">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="speed-block">
+        <div class="section-head">
+          <h2 class="section-title">Vitesse de descente</h2>
+          <span class="section-meta" id="speed-target-label">Plancher atteint à J13</span>
+        </div>
+        <div class="speed-grid" role="group" aria-label="Vitesse de descente">
+          <button type="button" class="speed-pill" data-speed="SLOW" aria-pressed="false">
+            <span class="speed-name">Lente</span>
+            <span class="speed-detail">72&nbsp;h · J13</span>
+          </button>
+          <button type="button" class="speed-pill active" data-speed="MEDIUM" aria-pressed="true">
+            <span class="speed-name">Moyenne</span>
+            <span class="speed-detail">48&nbsp;h · J13</span>
+          </button>
+          <button type="button" class="speed-pill" data-speed="FAST" aria-pressed="false">
+            <span class="speed-name">Rapide</span>
+            <span class="speed-detail">24&nbsp;h · J7</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 14-day curve -->
+      <div class="curve-card" aria-live="polite">
+        <div class="curve-top">
+          <span class="curve-title">Descente sur 14 jours (exemple)</span>
+          <span class="curve-badge" id="curve-badge">6 paliers · 48&nbsp;h</span>
+        </div>
+        <div class="curve-plot" id="curve-plot"></div>
+        <div class="curve-axis">
+          <span><b>J1</b> · Départ</span>
+          <span><b>J7</b> · Mi-cycle</span>
+          <span><b>J13–14</b> · Plancher</span>
+        </div>
+        <div class="curve-legend">
+          <span class="legend-floor"><i class="legend-dash" aria-hidden="true"></i><span id="legend-floor-txt">Plancher 45&nbsp;€ privé</span></span>
+          <span id="legend-relaunch-txt">Relance à 80&nbsp;€ après J14</span>
+        </div>
+      </div>
+
+      <!-- Payout recap -->
+      <div class="recap" aria-live="polite">
+        <div class="recap-main">
+          <div class="recap-lbl-group">
+            <span class="recap-lbl">Vous encaissez</span>
+            <span class="zero-pill">0&nbsp;% commission</span>
+          </div>
+          <span class="recap-amount" id="drop-payout">45&nbsp;€ à 80&nbsp;€</span>
+        </div>
+        <div class="recap-sub">
+          <span>Downly Protect acheteur (sur départ)</span>
+          <b id="drop-fee">4,70&nbsp;€</b>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Départ, plancher et vitesse sont verrouillés après publication. Retrait possible avant vente.</span>
+      </div>
+    </section>
+
+    <!-- Prix Fixe Panel -->
+    <section id="panel-fixe" class="config-section hidden" aria-label="Réglages du Prix Fixe">
+      <div class="bounds-card">
+        <div class="bound-row">
+          <div class="bound-info">
+            <div class="bound-lbl-row">
+              <span class="bound-lbl">Votre prix fixe</span>
+            </div>
+            <span class="bound-sub">Stable, modifiable à tout moment (min.&nbsp;1&nbsp;€)</span>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="fixed-minus" aria-label="Diminuer le prix fixe de 5 euros">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <span class="price-val" id="fixed-val">65&nbsp;€</span>
+            <button type="button" class="step-btn" id="fixed-plus" aria-label="Augmenter le prix fixe de 5 euros">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recap" aria-live="polite">
+        <div class="recap-main">
+          <div class="recap-lbl-group">
+            <span class="recap-lbl">Vous encaissez</span>
+            <span class="zero-pill">0&nbsp;% commission</span>
+          </div>
+          <span class="recap-amount" id="fixed-payout">65&nbsp;€</span>
+        </div>
+        <div class="recap-sub">
+          <span>Downly Protect acheteur (5&nbsp;% + 0,70&nbsp;€)</span>
+          <b id="fixed-fee">3,95&nbsp;€</b>
+        </div>
+      </div>
+
+      <div class="notice-box fixe">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>À J+30 sans vente, Downly propose d’ajuster le prix ou de passer en Drop Auto. Vous validez toujours.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-cta">
+    <button type="button" class="cta-btn">
+      Continuer vers Expédition
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const SPEEDS = {
+    SLOW:   { intervalHours: 72, steps: 4, label: '4 paliers · 72\u00A0h', target: 'Plancher atteint à J13' },
+    MEDIUM: { intervalHours: 48, steps: 6, label: '6 paliers · 48\u00A0h', target: 'Plancher atteint à J13' },
+    FAST:   { intervalHours: 24, steps: 6, label: '6 paliers · 24\u00A0h', target: 'Plancher atteint à J7' }
+  };
+  const COLORS = ['#E8175D', '#DA1B5B', '#C61E57', '#B22254', '#9A2551', '#84284E'];
+
+  const state = { mode: 'DROP', start: 80, floor: 45, speed: 'MEDIUM', fixed: 65 };
+
+  const formatEur = (cents) => (cents / 100).toFixed(2).replace('.', ',') + '\u00A0€';
+  const buyerFeeCents = (euros) => euros * 100 < 1000 ? 89 : Math.round(euros * 5 + 70);
+
+  // Exact Downly 14-day step formula verified on downly.co
+  const computeSeries = (start, floor, speedKey) => {
+    const { intervalHours, steps } = SPEEDS[speedKey];
+    return Array.from({ length: 14 }, (_, d) => {
+      const k = Math.min(Math.floor((24 * d) / intervalHours), steps);
+      return Math.max(floor, Math.floor(start - ((start - floor) / steps) * k));
+    });
+  };
+
+  const render = () => {
+    const isDrop = state.mode === 'DROP';
+    const btnDrop = document.getElementById('btn-mode-drop');
+    const btnFixe = document.getElementById('btn-mode-fixe');
+    const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
+    btnDrop.className = 'mode-card' + (isDrop ? ' selected-drop' : '');
+    btnDrop.setAttribute('aria-checked', String(isDrop));
+    btnDrop.querySelector('.radio-dot').innerHTML = isDrop ? checkSvg : '';
+
+    btnFixe.className = 'mode-card' + (!isDrop ? ' selected-fixe' : '');
+    btnFixe.setAttribute('aria-checked', String(!isDrop));
+    btnFixe.querySelector('.radio-dot').innerHTML = !isDrop ? checkSvg : '';
+
+    document.getElementById('panel-drop').classList.toggle('hidden', !isDrop);
+    document.getElementById('panel-fixe').classList.toggle('hidden', isDrop);
+
+    // Drop values
+    document.getElementById('start-val').textContent = state.start + '\u00A0€';
+    document.getElementById('floor-val').textContent = state.floor + '\u00A0€';
+    const maxPct = Math.round(((state.start - state.floor) / state.start) * 100);
+    document.getElementById('drop-pct-label').textContent =
+      `Descente jusqu’au plancher : −${maxPct}\u00A0% max. (exemple)`;
+
+    const sp = SPEEDS[state.speed];
+    document.getElementById('speed-target-label').textContent = sp.target;
+    document.getElementById('curve-badge').textContent = sp.label;
+    document.querySelectorAll('.speed-pill').forEach((btn) => {
+      const on = btn.dataset.speed === state.speed;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+
+    const series = computeSeries(state.start, state.floor, state.speed);
+    const maxH = 64;
+    const floorH = Math.max(12, Math.round((state.floor / state.start) * maxH));
+    const plot = document.getElementById('curve-plot');
+    plot.innerHTML = `<div class="floor-line" style="bottom:${floorH}px"></div>`;
+    series.forEach((val, idx) => {
+      const h = Math.max(12, Math.round((val / state.start) * maxH));
+      const isFloor = val <= state.floor;
+      const colorIdx = Math.min(COLORS.length - 1, Math.floor((idx / 12) * COLORS.length));
+      const col = document.createElement('div');
+      col.className = 'bar-col';
+      if (idx === 0) {
+        col.innerHTML += `<span class="bar-val" style="bottom:${h + 4}px;left:0">${val}\u00A0€</span>`;
+      } else if (idx === 6) {
+        col.innerHTML += `<span class="bar-val" style="bottom:${h + 4}px">${val}\u00A0€</span>`;
+      } else if (idx === 13) {
+        col.innerHTML += `<span class="bar-val" style="bottom:${h + 4}px;right:0;color:#FDA4AF">${val}\u00A0€</span>`;
+      }
+      const bar = document.createElement('div');
+      bar.className = 'bar-fill' + (isFloor ? ' sf' : '');
+      bar.style.height = h + 'px';
+      if (!isFloor) bar.style.background = COLORS[colorIdx];
+      col.appendChild(bar);
+      plot.appendChild(col);
+    });
+
+    document.getElementById('legend-floor-txt').textContent = `Plancher ${state.floor}\u00A0€ privé`;
+    document.getElementById('legend-relaunch-txt').textContent = `Relance à ${state.start}\u00A0€ après J14`;
+    document.getElementById('drop-payout').textContent = `${state.floor}\u00A0€ à ${state.start}\u00A0€`;
+    document.getElementById('drop-fee').textContent = formatEur(buyerFeeCents(state.start));
+
+    // Fixed values
+    document.getElementById('fixed-val').textContent = state.fixed + '\u00A0€';
+    document.getElementById('fixed-payout').textContent = state.fixed + '\u00A0€';
+    document.getElementById('fixed-fee').textContent = formatEur(buyerFeeCents(state.fixed));
+  };
+
+  document.getElementById('btn-mode-drop').addEventListener('click', () => { state.mode = 'DROP'; render(); });
+  document.getElementById('btn-mode-fixe').addEventListener('click', () => { state.mode = 'FIXED'; render(); });
+  document.getElementById('start-minus').addEventListener('click', () => {
+    state.start = Math.max(2, state.start - 5);
+    if (state.floor >= state.start) state.floor = Math.max(1, state.start - 1);
+    render();
+  });
+  document.getElementById('start-plus').addEventListener('click', () => {
+    state.start = Math.min(500, state.start + 5);
+    render();
+  });
+  document.getElementById('floor-minus').addEventListener('click', () => {
+    state.floor = Math.max(1, state.floor - 5);
+    render();
+  });
+  document.getElementById('floor-plus').addEventListener('click', () => {
+    state.floor = Math.min(state.start - 1, state.floor + 5);
+    render();
+  });
+  document.getElementById('fixed-minus').addEventListener('click', () => {
+    state.fixed = Math.max(1, state.fixed - 5);
+    render();
+  });
+  document.getElementById('fixed-plus').addEventListener('click', () => {
+    state.fixed = Math.min(500, state.fixed + 5);
+    render();
+  });
+  document.querySelectorAll('.speed-pill').forEach((btn) => {
+    btn.addEventListener('click', () => { state.speed = btn.dataset.speed; render(); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
